@@ -9,14 +9,16 @@ class Solution {
             Deque<Integer> stack = new ArrayDeque<>();
 
             for(int i=2*n-1;i>=0;i--)
-            {
-                 while(!stack.isEmpty() && stack.peek() <= nums[i%n])
+            { 
+                 int curr = nums[i%n];
+
+                 while(!stack.isEmpty() && curr >= stack.peek())
                  stack.pop();
 
                  if(i<n)
                  nge[i] = ((stack.size() == 0) ? -1 : stack.peek());
 
-                 stack.push(nums[i%n]);
+                 stack.push(curr);
             } 
 
             return nge;
